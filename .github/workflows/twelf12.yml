@@ -1,0 +1,7 @@
+name: twelfe wf
+
+on: [push]
+
+jobs:
+  run-first-comm:
+    runs-on: ubuntu-latest
