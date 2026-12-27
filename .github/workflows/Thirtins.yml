@@ -1,0 +1,22 @@
+name: Thirt10's wf
+
+on: [push]
+
+jobs:
+  job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: First Step
+        run: sleep 30
+      - name: Runs on Canceled
+        if: ${{cancelled()}}
+        run: Only when false
+      - name: Runs always
+        if: ${{always()}}
+        run: Only with 
+      - name: Runs only when succes
+        if: ${{success()}}
+        run: Yep
+      - name: Runs only when failure
+        if: ${{failure()}}
+        run: Yep
