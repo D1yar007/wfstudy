@@ -10,13 +10,13 @@ jobs:
         run: sleep 30
       - name: Runs on Canceled
         if: ${{cancelled()}}
-        run: Only when false
+        run: echo Only when false
       - name: Runs always
         if: ${{always()}}
-        run: Only with 
+        run: echo Only with 
       - name: Runs only when succes
         if: ${{success()}}
-        run: Yep
+        run: echo Yep
       - name: Runs only when failure
         if: ${{failure()}}
-        run: Yep
+        run: echo ups
