@@ -5,3 +5,9 @@ on: [push]
 jobs:
   run-first-comm:
     runs-on: ubuntu-latest
+    environment: "production"
+    steps:
+        - name: "Vars and Secrets"
+          run: |
+            echo '${{vars.STATUS}}'
+            echo '${{secrets.API}}'
