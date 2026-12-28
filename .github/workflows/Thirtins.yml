@@ -9,8 +9,6 @@ jobs:
       - name: Expression
         id: the-mistake
         run: exit 1
-      - name: First Step
-        run: sleep 30
       - name: Runs on Canceled
         if: ${{cancelled()}}
         run: echo Only when false
@@ -21,7 +19,7 @@ jobs:
         if: ${{success()}}
         run: echo Yep
       - name: Runs only when failure
-        if: ${{failure()}}
+        if: ${{failure() && steps.the-mistake.conclusion == 'failure'}}
         run: echo ups
   secon-job:
     runs-on: ubuntu-latest
