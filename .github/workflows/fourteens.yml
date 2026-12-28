@@ -1,0 +1,19 @@
+name: Fourteens wf
+
+on: [workflow_dispatch]
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    steps:
+        - uses: actions/checkout@v4
+        - name: Cache the dependencies
+          id: cache-file1
+          uses: actions/cache@v3
+          with:
+            path: ~./node
+            key: 'mychc'
+        - name: Show the chc
+          run: echo '${{steps.cache-file1.outputs}}'
+        - name: Install the dependncs
+          run: npm install
