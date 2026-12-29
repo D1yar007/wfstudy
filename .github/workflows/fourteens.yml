@@ -14,6 +14,6 @@ jobs:
             path: ~./node
             key: 'mychc'
         - name: Show the chc
-          run: echo '${{steps.cache-file1.outputs}}'
+          run: echo '${{toJson(steps.cache-file1.outputs)}}'
         - name: Install the dependncs
           run: npm install
