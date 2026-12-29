@@ -20,6 +20,7 @@ jobs:
             name: build-art
             path: math.txt
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     steps:
         - name: Deploy the artifact
