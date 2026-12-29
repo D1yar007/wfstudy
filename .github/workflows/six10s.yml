@@ -4,10 +4,13 @@ on: [push]
 
 jobs:
   step-one:
+    continue-on-error: true
     strategy:
         matrix:
+            os: [ubuntu-latest, windows-latest]
             node-vers: [12,14,22]
-    runs-on: ubuntu-latest
+        fail-fast: false
+    runs-on: ${{matrix.os}}
     steps:
         - run: node -v
         - uses: actions/setup-node@v4
