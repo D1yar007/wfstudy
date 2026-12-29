@@ -9,7 +9,17 @@ jobs:
         matrix:
             os: [ubuntu-latest, windows-latest]
             node-vers: [12,14,22]
+            include:
+                - os: macos-latest
+                  node-vers: 14
+                  status: active
+            exclude:
+                - os: windows-latest
+                  node-vers: 14
+                - os: ubuntu-latest
+                  node-vers: 14
         fail-fast: false
+        max-parallel: 2
     runs-on: ${{matrix.os}}
     steps:
         - run: node -v
