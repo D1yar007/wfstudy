@@ -19,4 +19,16 @@ jobs:
           with:
             name: build-art
             path: math.txt
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+        - name: Deploy the artifact
+          uses: actions/download-artifact@v4
+          with:
+            name: build-art
+        - name: Check the artfct
+          run: |
+            val='cat math.txt'
+            echo $val
+  
 
