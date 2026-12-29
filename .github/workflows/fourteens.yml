@@ -11,7 +11,7 @@ jobs:
           id: cache-file1
           uses: actions/cache@v3
           with:
-            path: ~./node
+            path: ~/.npm
             key: 'mychc'
         - name: Show the chc
           run: echo '${{toJson(steps.cache-file1.outputs)}}'
