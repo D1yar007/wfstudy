@@ -12,7 +12,10 @@ jobs:
           uses: actions/cache@v3
           with:
             path: ~/.npm
-            key: 'mychc'
+            key: ${{runner.os}}-mychc-${{hashFiles('**/package-lock.json')}}
+            restore-keys: |
+              ${{runner.os}}-mychc-
+              ${{runner.os}}
         - name: Show the chc
           run: echo '${{toJson(steps.cache-file1.outputs)}}'
         - name: Install the dependncs
