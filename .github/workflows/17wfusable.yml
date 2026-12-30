@@ -9,13 +9,8 @@ on:
         default: Abstarct workflow
         required: false
 
-
-
 jobs:
   runne:
-    runs-on: ubuntu-latest
-    steps: 
-        - name: Use anithher yml
-          uses: ./.github/workflows/seventenn.yml
-          with:
-            title: ${{inputs.title}}
+    uses: ./.github/workflows/seventenn.yml
+    with:
+      title: ${{inputs.title}}
