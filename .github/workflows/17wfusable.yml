@@ -1,13 +1,13 @@
 name: Use abstarct wf
 
-on:
-  workflow_dispatch:
+on: 
+  workflow_dispatch: 
     inputs:
-        title:
-          description: My text
-          type: string
-          default: "testing text file"
-          required: false
+      title:
+        description: Need some info
+        type: string
+        default: Abstarct workflow
+        required: false
 
 
 
