@@ -1,0 +1,19 @@
+name: Reusable wf
+
+on: 
+  workflow_call:
+    inputs:
+      title:
+        description: Need some info
+        type: string
+        default: Abstarct workflow
+        required: false
+            
+
+
+jobs:
+  firs-step:
+    runs-on: ubuntu-latest
+    steps:
+        - name: Abstract wf
+          run: echo '${{inputs.title}}'

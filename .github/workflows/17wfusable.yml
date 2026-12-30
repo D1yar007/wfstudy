@@ -1,0 +1,21 @@
+name: Use abstarct wf
+
+on:
+  workflow_dispatch:
+    inputs:
+        title:
+          description: My text
+          type: string
+          default: "testing text file"
+          required: false
+
+
+
+jobs:
+  runne:
+    runs-on: ubuntu-latest
+    steps: 
+        - name: Use anithher yml
+          uses: ./.github/workflows/seventenn.yml
+          with:
+            title: ${{inputs.title}}
